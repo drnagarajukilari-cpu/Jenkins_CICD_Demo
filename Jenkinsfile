@@ -2,56 +2,18 @@
 pipeline {
     agent any
 
-    triggers {
-        pollSCM('H/2 * * * *')
-    }
-
     stages {
-
-        stage('Source Code Checkout') {
+        stage('Checkout Source Code') {
             steps {
-                echo 'Getting source code from GitHub'
                 checkout scm
+                echo 'GitHub checkout successful'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Test Docker Access') {
             steps {
-                echo 'Building Docker image'
-                bat 'docker build -t jenkins-cicd-demo:latest .'
+                bat '"C:\\Users\\Nagaraju\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
             }
-        }
-
-        stage('Deploy Website') {
-            steps {
-                echo 'Deploying website using Docker'
-
-                script {
-                    bat(
-                        returnStatus: true,
-                        script: 'docker rm -f jenkins-cicd-container'
-                    )
-                }
-
-                bat 'docker run -d -p 8081:80 --name jenkins-cicd-container jenkins-cicd-demo:latest'
-            }
-        }
-
-        stage('Verify Deployment') {
-            steps {
-                echo 'Checking Docker container'
-                bat 'docker ps'
-            }
-        }
-    }
-
-    post {
-        success {
-            echo 'CI/CD Pipeline executed successfully!'
-        }
-
-        failure {
-            echo 'CI/CD Pipeline failed. Check the console output.'
         }
     }
 }
