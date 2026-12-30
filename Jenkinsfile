@@ -10,9 +10,9 @@ pipeline {
             }
         }
 
-        stage('Test Docker Access') {
+        stage('Test Docker Engine') {
             steps {
-                bat '"C:\\Users\\Nagaraju\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+                bat '"C:\\Users\\Nagaraju\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
             }
         }
     }
